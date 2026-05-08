@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RACKSCOPE — V2 Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,800&family=Figtree:wght@300;400;500;600;700;800;900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7EDD5;
+  --cream-deep: #F1E3BD;
+  --cream-dark: #E8D4A0;
+  --sun: #F5B730;
+  --sun-deep: #E99A0B;
+  --coral: #D85A2A;
+  --coral-deep: #A8401A;
+  --hot-pink: #E4569D;
+  --hot-pink-deep: #C73F84;
+  --sky: #5EB3E4;
+  --sky-deep: #2B8BC7;
+  --sage: #7FAB6F;
+  --sage-deep: #5A8A4B;
+  --grape: #7B5FBF;
+  --grape-deep: #5A3FA0;
+  --ink: #1F1A14;
+  --ink-soft: #3A332A;
+  --ink-ghost: #736759;
+  --frame-border: 2.5px solid var(--ink);
+  --frame-radius: 28px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;}
+
+/* Utility */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ─── TOP NAV (frozen, scroll-aware) ───────────────── */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(247,237,213,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:2px solid var(--ink);padding:0 36px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.topnav-brand{font-family:'Rubik Mono One',sans-serif;font-size:15px;letter-spacing:-0.02em;color:var(--ink);text-transform:uppercase;text-decoration:none;}
+.topnav-brand span{color:var(--coral);}
+.topnav-links{display:flex;align-items:center;gap:4px;}
+.tn-link{font-family:'Figtree',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:7px 14px;border-radius:100px;transition:all 0.2s;border:2px solid transparent;cursor:pointer;background:transparent;}
+.tn-link:hover{color:var(--ink);background:rgba(31,26,20,0.05);}
+.tn-link.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+.tn-cta{background:var(--coral);color:var(--cream);border:2px solid var(--ink);border-radius:100px;padding:7px 16px;font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:all 0.15s;}
+.tn-cta:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);}
+
+/* ─── AMBIENT / DECO ───────────────────────────────── */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;opacity:0.4;filter:blur(80px);}
+.b1{width:520px;height:520px;background:var(--sun);top:-200px;left:-180px;animation:drift 28s ease-in-out infinite;}
+.b2{width:420px;height:420px;background:var(--hot-pink);top:30%;right:-160px;animation:drift 32s ease-in-out infinite reverse;}
+.b3{width:380px;height:380px;background:var(--sky);bottom:10%;left:30%;animation:drift 36s ease-in-out infinite;}
+.b4{width:340px;height:340px;background:var(--sage);top:120%;right:10%;animation:drift 30s ease-in-out infinite;}
+.b5{width:460px;height:460px;background:var(--grape);top:200%;left:-100px;animation:drift 34s ease-in-out infinite reverse;}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(50px,-40px) scale(1.1);}66%{transform:translate(-30px,30px) scale(0.95);}}
+
+/* ─── BUTTONS (3D stamp) ───────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Figtree',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;border:2.5px solid var(--ink);border-radius:100px;padding:14px 28px;cursor:pointer;color:var(--ink);transition:transform 0.15s ease,box-shadow 0.15s ease;text-decoration:none;box-shadow:4px 4px 0 var(--ink);background:var(--cream);}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
+.btn-sun{background:var(--sun);}
+.btn-coral{background:var(--coral);color:var(--cream);}
+.btn-pink{background:var(--hot-pink);color:var(--cream);}
+.btn-sky{background:var(--sky);}
+.btn-sage{background:var(--sage);color:var(--cream);}
+.btn-ink{background:var(--ink);color:var(--cream);}
+.btn-ghost{background:transparent;}
+.btn-lg{padding:18px 36px;font-size:14px;}
+.btn-sm{padding:10px 20px;font-size:11px;box-shadow:3px 3px 0 var(--ink);}
+.btn-sm:hover{box-shadow:5px 5px 0 var(--ink);}
+
+/* ─── SCREEN SWITCHER ──────────────────────────────── */
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+
+/* ══════════════════════════════════════════════════
+   LANDING PAGE
+══════════════════════════════════════════════════ */
+.section{padding:100px 44px;position:relative;max-width:1280px;margin:0 auto;}
+
+/* Hero */
+.hero-section{padding-top:140px;padding-bottom:80px;}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border-radius:100px;padding:7px 16px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:24px;}
+.hero-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.3);}}
+.hero-title{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:82px;line-height:0.92;letter-spacing:-0.03em;margin-bottom:26px;}
+.hero-title strong{font-style:normal;font-weight:900;}
+.hero-title .u{background:var(--sun);padding:0 8px;border-radius:8px;display:inline-block;transform:rotate(-1deg);font-style:normal;font-weight:900;}
+.hero-body{font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:500px;margin-bottom:32px;}
+.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.hero-trust{margin-top:32px;display:flex;align-items:center;gap:16px;}
+.trust-avs{display:flex;}
+.trust-av{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sun);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--ink);}
+.trust-av:nth-child(1){background:var(--hot-pink);margin-left:0;}
+.trust-av:nth-child(2){background:var(--sky);}
+.trust-av:nth-child(3){background:var(--sage);color:var(--cream);}
+.trust-av:nth-child(4){background:var(--coral);color:var(--cream);}
+.trust-text{font-size:12px;color:var(--ink-soft);font-weight:500;line-height:1.4;}
+.trust-text b{color:var(--ink);font-weight:700;}
+
+/* Hero visual — stacked cards mockup */
+.hero-visual{position:relative;height:520px;}
+.hv-card{position:absolute;border:var(--frame-border);border-radius:24px;padding:20px;box-shadow:6px 6px 0 var(--ink);transition:transform 0.4s ease;}
+.hv-1{top:0;left:0;width:260px;background:var(--hot-pink);color:var(--cream);transform:rotate(-4deg);animation:bob 6s ease-in-out infinite;}
+.hv-2{top:40px;right:20px;width:240px;background:var(--sun);transform:rotate(5deg);animation:bob 7s ease-in-out infinite reverse;}
+.hv-3{top:220px;left:30px;width:280px;background:var(--sky);transform:rotate(2deg);animation:bob 8s ease-in-out infinite;}
+.hv-4{top:280px;right:0;width:260px;background:var(--sage);color:var(--cream);transform:rotate(-3deg);animation:bob 5.5s ease-in-out infinite reverse;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0));}50%{transform:translateY(-12px) rotate(var(--r,0));}}
+.hv-1{--r:-4deg;}
+.hv-2{--r:5deg;}
+.hv-3{--r:2deg;}
+.hv-4{--r:-3deg;}
+.hvc-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;opacity:0.9;}
+.hvc-head{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:-0.01em;}
+.hvc-head strong{font-style:normal;font-weight:800;}
+.hvc-num{font-family:'Fraunces',serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-0.03em;margin-top:8px;}
+.hvc-bar{height:8px;background:rgba(0,0,0,0.15);border:1.5px solid var(--ink);border-radius:100px;margin-top:10px;overflow:hidden;}
+.hvc-bar-fill{height:100%;background:var(--ink);border-right:1.5px solid var(--ink);}
+
+/* Floating deco */
+.float-deco{position:absolute;pointer-events:none;z-index:1;opacity:0.9;}
+.fd-sun-sm{top:110px;right:6%;animation:spin 18s linear infinite;}
+.fd-squiggle{top:40%;left:3%;animation:wobble 5s ease-in-out infinite;}
+.fd-star{bottom:10%;right:2%;animation:spin 22s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes wobble{0%,100%{transform:translateX(0) rotate(0);}50%{transform:translateX(10px) rotate(8deg);}}
+
+/* How it works */
+.how-section{background:var(--ink);color:var(--cream);padding:100px 44px;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);position:relative;z-index:5;overflow:hidden;}
+.how-wrap{max-width:1280px;margin:0 auto;position:relative;z-index:2;}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);border-radius:100px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:20px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--sun);}
+.sec-head{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:56px;line-height:0.98;letter-spacing:-0.02em;margin-bottom:48px;max-width:800px;}
+.sec-head strong{font-style:normal;font-weight:900;}
+.sec-head .u{background:var(--coral);padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-1deg);font-style:normal;font-weight:900;color:var(--cream);}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.how-card{background:var(--cream);color:var(--ink);border:var(--frame-border);border-radius:var(--frame-radius);padding:28px;box-shadow:6px 6px 0 var(--sun);transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden;}
+.how-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sun);}
+.how-card:nth-child(2){box-shadow:6px 6px 0 var(--hot-pink);}
+.how-card:nth-child(2):hover{box-shadow:9px 9px 0 var(--hot-pink);}
+.how-card:nth-child(3){box-shadow:6px 6px 0 var(--sky);}
+.how-card:nth-child(3):hover{box-shadow:9px 9px 0 var(--sky);}
+.how-card:nth-child(4){box-shadow:6px 6px 0 var(--sage);}
+.how-card:nth-child(4):hover{box-shadow:9px 9px 0 var(--sage);}
+.how-num{font-family:'Rubik Mono One',sans-serif;font-size:44px;color:var(--ink);opacity:0.15;letter-spacing:-0.04em;line-height:1;margin-bottom:8px;}
+.how-title{font-family:'Fraunces',serif;font-weight:800;font-size:22px;letter-spacing:-0.01em;margin-bottom:10px;}
+.how-body{font-size:13.5px;line-height:1.6;color:var(--ink-soft);}
+
+/* Features / What you get */
+.feats-section{padding:100px 44px;}
+.feats-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:44px;}
+.feat{border:var(--frame-border);border-radius:var(--frame-radius);padding:32px;box-shadow:6px 6px 0 var(--ink);transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;}
+.feat:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+.feat-1{background:var(--coral);color:var(--cream);grid-column:1;grid-row:1/span 2;min-height:460px;}
+.feat-2{background:var(--sun);grid-column:2;grid-row:1;}
+.feat-3{background:var(--sky);grid-column:3;grid-row:1;}
+.feat-4{background:var(--hot-pink);color:var(--cream);grid-column:2;grid-row:2;}
+.feat-5{background:var(--sage);color:var(--cream);grid-column:3;grid-row:2;}
+.feat-top{}
+.feat-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;opacity:0.9;}
+.feat-head{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:26px;line-height:1.1;letter-spacing:-0.01em;margin-bottom:14px;}
+.feat-1 .feat-head{font-size:36px;}
+.feat-head strong{font-style:normal;font-weight:800;}
+.feat-body{font-size:14px;line-height:1.65;opacity:0.94;}
+.feat-1 .feat-body{font-size:15.5px;}
+.feat-visual{margin-top:auto;padding-top:20px;}
+
+/* Testimonial */
+.testi-section{padding:40px 44px 100px;}
+.testi-wrap{max-width:920px;margin:0 auto;background:var(--grape);color:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:48px 56px;box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden;}
+.testi-wrap::before{content:'"';position:absolute;top:-30px;left:20px;font-family:'Fraunces',serif;font-size:220px;color:var(--sun);opacity:0.3;line-height:1;font-weight:900;}
+.testi-label{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:16px;opacity:0.8;position:relative;z-index:2;}
+.testi-quote{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:28px;line-height:1.35;letter-spacing:-0.01em;margin-bottom:24px;position:relative;z-index:2;}
+.testi-attr{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.testi-av{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--cream);background:var(--sun);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ink);font-size:15px;}
+.testi-who{font-weight:700;font-size:14px;}
+.testi-role{font-size:12px;opacity:0.8;}
+
+/* Pricing / Tiers */
+.pricing-section{padding:40px 44px 140px;}
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;}
+.tier{background:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:36px 32px 32px;box-shadow:6px 6px 0 var(--ink);position:relative;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;flex-direction:column;}
+.tier:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+.tier.featured{background:var(--sun);transform:scale(1.03);}
+.tier.featured:hover{transform:scale(1.03) translate(-3px,-3px);}
+.tier-ribbon{position:absolute;top:-16px;right:24px;background:var(--ink);color:var(--cream);border:2.5px solid var(--ink);border-radius:100px;padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--coral);}
+.tier-name{font-family:'Fraunces',serif;font-weight:800;font-size:26px;letter-spacing:-0.01em;margin-bottom:6px;}
+.tier-audience{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-ghost);margin-bottom:20px;}
+.tier.featured .tier-audience{color:var(--ink-soft);}
+.tier-price{display:flex;align-items:baseline;gap:6px;margin-bottom:14px;padding-bottom:20px;border-bottom:1.5px dashed rgba(31,26,20,0.25);}
+.tier-price-amt{font-family:'Fraunces',serif;font-weight:900;font-size:52px;line-height:1;letter-spacing:-0.03em;}
+.tier-price-per{font-size:13px;font-weight:600;color:var(--ink-ghost);}
+.tier-desc{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:22px;}
+.tier.featured .tier-desc{color:var(--ink-soft);}
+.tier-feats{list-style:none;margin-bottom:28px;flex:1;}
+.tier-feats li{font-size:13px;line-height:1.5;padding:8px 0 8px 24px;position:relative;color:var(--ink-soft);}
+.tier-feats li::before{content:'';position:absolute;left:0;top:13px;width:14px;height:14px;border-radius:50%;background:var(--sage);border:1.5px solid var(--ink);}
+.tier-feats li::after{content:'✓';position:absolute;left:3px;top:6px;font-size:10px;font-weight:800;color:var(--cream);}
+.tier.featured .tier-feats li::before{background:var(--coral);}
+.tier-feats li.locked::before{background:transparent;}
+.tier-feats li.locked::after{content:'○';color:var(--ink-ghost);top:7px;left:1px;font-size:13px;}
+.tier-feats li.locked{color:var(--ink-ghost);}
+.tier-cta{width:100%;}
+
+/* Final CTA */
+.final-cta{padding:40px 44px 120px;}
+.final-wrap{max-width:1100px;margin:0 auto;background:var(--coral);color:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:80px 60px;text-align:center;box-shadow:10px 10px 0 var(--ink);position:relative;overflow:hidden;}
+.final-wrap::before{content:'';position:absolute;top:-80px;left:-80px;width:260px;height:260px;background:var(--sun);border-radius:50%;border:2.5px solid var(--ink);}
+.final-wrap::after{content:'';position:absolute;bottom:-100px;right:-80px;width:280px;height:280px;background:var(--hot-pink);border-radius:50%;border:2.5px solid var(--ink);}
+.final-head{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:64px;line-height:0.98;letter-spacing:-0.02em;margin-bottom:24px;position:relative;z-index:2;}
+.final-head strong{font-style:normal;font-weight:900;}
+.final-body{font-size:17px;line-height:1.6;margin-bottom:36px;opacity:0.95;position:relative;z-index:2;max-width:580px;margin-left:auto;margin-right:auto;}
+.final-cta-btn{position:relative;z-index:2;}
+
+/* Footer */
+.footer{padding:40px 44px;text-align:center;font-size:12px;color:var(--ink-ghost);border-top:2px solid var(--ink);background:var(--cream-deep);position:relative;z-index:5;}
+
+/* ══════════════════════════════════════════════════
+   FORM SCREEN (rethink — one question at a time)
+══════════════════════════════════════════════════ */
+#screen-form{min-height:100vh;padding-top:56px;position:relative;}
+.form-bg{position:fixed;top:56px;left:0;right:0;bottom:0;transition:background 0.8s ease;z-index:1;}
+.form-bg.step-0{background:var(--sun);}
+.form-bg.step-1{background:var(--coral);}
+.form-bg.step-2{background:var(--sky);}
+.form-bg.step-3{background:var(--sage);}
+.form-bg.step-4{background:var(--hot-pink);}
+.form-bg.step-5{background:var(--grape);}
+
+.form-progress{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:10px;padding:10px 18px;background:rgba(247,237,213,0.95);border:2px solid var(--ink);border-radius:100px;box-shadow:3px 3px 0 var(--ink);}
+.fp-dot{width:28px;height:10px;border-radius:100px;background:rgba(31,26,20,0.2);border:1.5px solid var(--ink);transition:all 0.3s;cursor:pointer;}
+.fp-dot.done{background:var(--ink);}
+.fp-dot.current{background:var(--cream);width:60px;}
+
+.form-stage{position:relative;z-index:5;min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:80px 40px 60px;}
+.form-card{background:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:56px 60px;max-width:720px;width:100%;box-shadow:10px 10px 0 var(--ink);position:relative;}
+.form-step-label{display:inline-block;background:var(--ink);color:var(--cream);border-radius:100px;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;}
+.form-question{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:44px;line-height:1.08;letter-spacing:-0.02em;margin-bottom:14px;color:var(--ink);}
+.form-question strong{font-style:normal;font-weight:800;}
+.form-hint{font-size:15px;color:var(--ink-soft);margin-bottom:32px;line-height:1.6;}
+.form-fields{display:grid;gap:18px;}
+.form-fields.two{grid-template-columns:1fr 1fr;}
+.ff-group{display:flex;flex-direction:column;gap:8px;}
+.ff-label{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-ghost);}
+.ff-input,.ff-select,.ff-textarea{background:var(--cream-deep);border:2px solid var(--ink);border-radius:14px;padding:14px 18px;font-family:'Figtree',sans-serif;font-size:15px;color:var(--ink);outline:none;transition:all 0.2s;}
+.ff-input:focus,.ff-select:focus,.ff-textarea:focus{background:var(--cream);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px);}
+.ff-input::placeholder,.ff-textarea::placeholder{color:var(--ink-ghost);}
+.ff-textarea{resize:vertical;min-height:100px;line-height:1.6;font-family:'Figtree',sans-serif;}
+.ff-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231F1A14' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+.form-nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:16px;}
+.form-skip{font-size:12px;color:var(--ink-ghost);font-weight:500;}
+.form-keys{font-size:11px;color:var(--ink-ghost);font-weight:600;display:flex;align-items:center;gap:10px;}
+.kbd{display:inline-block;background:var(--cream);border:1.5px solid var(--ink);border-radius:6px;padding:2px 8px;font-family:'Figtree',monospace;font-weight:700;font-size:10px;box-shadow:1px 1px 0 var(--ink);}
+
+/* Form step sub-blocks */
+.comp-block-v2{background:var(--cream-deep);border:2.5px solid var(--ink);border-radius:20px;padding:22px 24px;margin-bottom:14px;}
+.comp-block-v2-label{font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.comp-block-v2-label::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink);}
+.comp-block-v2:nth-of-type(2) .comp-block-v2-label::before{background:var(--sky);}
+.comp-block-v2:nth-of-type(3) .comp-block-v2-label::before{background:var(--sage);}
+.comp-block-v2 .form-fields{gap:12px;}
+
+/* ══════════════════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════════════════ */
+#screen-loading{min-height:100vh;padding-top:56px;display:none;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:5;}
+#screen-loading.active{display:flex;}
+.load-card{background:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:56px 64px;max-width:540px;width:100%;box-shadow:10px 10px 0 var(--ink);text-align:center;position:relative;}
+.load-emoji{display:inline-flex;gap:10px;margin-bottom:20px;}
+.load-shape{width:36px;height:36px;border:2.5px solid var(--ink);animation:loadBounce 1.4s ease-in-out infinite;}
+.load-shape:nth-child(1){background:var(--sun);border-radius:50%;animation-delay:0s;}
+.load-shape:nth-child(2){background:var(--coral);border-radius:6px;animation-delay:0.15s;transform:rotate(45deg);}
+.load-shape:nth-child(3){background:var(--sky);border-radius:50% 50% 50% 0;animation-delay:0.3s;}
+.load-shape:nth-child(4){background:var(--hot-pink);border-radius:50%;animation-delay:0.45s;}
+@keyframes loadBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.load-shape:nth-child(2){animation-name:loadBounceRot;}
+@keyframes loadBounceRot{0%,100%{transform:translateY(0) rotate(45deg);}50%{transform:translateY(-14px) rotate(135deg);}}
+.load-title{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:36px;line-height:1.1;letter-spacing:-0.02em;margin-bottom:8px;}
+.load-title strong{font-style:normal;font-weight:800;}
+.load-sub{font-size:14px;color:var(--ink-soft);margin-bottom:28px;}
+.load-steps{text-align:left;}
+.load-step{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:13px;color:var(--ink-ghost);opacity:0.4;transition:all 0.3s;}
+.load-step.active{opacity:1;color:var(--ink);font-weight:600;}
+.load-step.done{opacity:1;color:var(--sage-deep);}
+.load-step-ic{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);background:var(--cream-deep);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.load-step.active .load-step-ic{background:var(--sun);animation:pulse 1.5s infinite;}
+.load-step.done .load-step-ic{background:var(--sage);color:var(--cream);}
+.load-step.done .load-step-ic::after{content:'✓';}
+.load-step.active .load-step-ic::after{content:'';}
+
+/* ══════════════════════════════════════════════════
+   RESULTS SCREEN
+══════════════════════════════════════════════════ */
+#screen-results{padding-top:56px;}
+.results-body{max-width:1280px;margin:0 auto;padding:44px 44px 120px;position:relative;z-index:5;}
+.hero-r{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-bottom:40px;align-items:stretch;}
+.hero-main-r{background:var(--coral);border:var(--frame-border);border-radius:var(--frame-radius);padding:48px 52px;color:var(--cream);position:relative;overflow:hidden;box-shadow:8px 8px 0 var(--ink);}
+.hero-tag-r{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px;opacity:0.9;display:flex;align-items:center;gap:10px;}
+.hero-tag-r::before{content:'';width:20px;height:2px;background:var(--cream);}
+.hero-product-r{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:54px;line-height:0.95;letter-spacing:-0.02em;margin-bottom:20px;}
+.hero-product-r strong{font-style:normal;font-weight:800;}
+.hero-meta-r{font-size:14px;line-height:1.7;opacity:0.92;max-width:480px;margin-bottom:28px;}
+.hero-actions-r{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-side-r{background:var(--sun);border:var(--frame-border);border-radius:var(--frame-radius);padding:36px 32px;box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;}
+.hero-side-r::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--hot-pink);border-radius:50%;border:2.5px solid var(--ink);}
+.verdict-top-r{position:relative;z-index:2;}
+.verdict-label-r{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px;}
+.verdict-signal-r{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);border-radius:100px;padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;}
+.verdict-signal-r .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--cream);}
+.verdict-headline-r{font-family:'Fraunces',serif;font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-0.02em;position:relative;z-index:2;}
+
+.sec-marker{display:flex;align-items:baseline;gap:18px;margin:56px 0 24px;}
+.sec-num-r{font-family:'Rubik Mono One',sans-serif;font-size:46px;color:var(--ink);opacity:0.18;letter-spacing:-0.04em;}
+.sec-title-r{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:38px;letter-spacing:-0.02em;}
+.sec-title-r strong{font-style:normal;font-weight:800;}
+.sec-arrow{margin-left:auto;font-size:26px;}
+
+.comp-intro-r{background:var(--cream-deep);border:var(--frame-border);border-radius:var(--frame-radius);padding:36px 44px;margin-bottom:28px;box-shadow:6px 6px 0 var(--ink);font-size:16px;line-height:1.8;color:var(--ink-soft);}
+.comp-intro-r p{margin-bottom:14px;}
+.comp-intro-r p:last-child{margin-bottom:0;}
+.comp-intro-r strong{color:var(--ink);background:var(--sun);padding:1px 6px;border-radius:4px;}
+
+.diff-card-r{background:var(--hot-pink);border:var(--frame-border);border-radius:var(--frame-radius);padding:44px 52px;margin-bottom:28px;color:var(--cream);box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;position:relative;overflow:hidden;}
+.diff-card-r::after{content:'';position:absolute;bottom:-80px;left:-80px;width:220px;height:220px;background:var(--grape);border-radius:50%;border:2.5px solid var(--ink);opacity:0.9;}
+.diff-score-r{position:relative;z-index:2;text-align:center;}
+.diff-score-num-r{font-family:'Fraunces',serif;font-weight:800;font-size:140px;line-height:0.8;letter-spacing:-0.05em;display:block;}
+.diff-score-label-r{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;opacity:0.85;margin-top:6px;}
+.diff-info-r{position:relative;z-index:2;}
+.diff-title-r{font-family:'Fraunces',serif;font-style:italic;font-size:30px;font-weight:400;line-height:1.15;margin-bottom:12px;}
+.diff-title-r strong{font-style:normal;font-weight:800;}
+.diff-bar-r{position:relative;height:12px;background:rgba(247,237,213,0.2);border:2px solid var(--ink);border-radius:100px;margin-bottom:14px;overflow:hidden;}
+.diff-bar-fill-r{height:100%;background:var(--sun);border-right:2px solid var(--ink);}
+.diff-rationale-r{font-size:14px;line-height:1.7;opacity:0.95;}
+
+.comps-grid-r{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:28px;}
+.comp-card-r{border:var(--frame-border);border-radius:var(--frame-radius);padding:30px 28px 26px;box-shadow:6px 6px 0 var(--ink);transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;}
+.comp-card-r:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--ink);}
+.comp-card-r.c1r{background:var(--sky);}
+.comp-card-r.c2r{background:var(--sage);}
+.comp-card-r.c3r{background:var(--cream-deep);}
+.comp-top-r{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:12px;}
+.comp-name-r{font-family:'Fraunces',serif;font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.05;}
+.threat-stamp-r{background:var(--ink);color:var(--cream);border-radius:100px;padding:5px 11px;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;}
+.threat-stamp-r.high{background:var(--coral-deep);}
+.threat-stamp-r.low{background:var(--sage-deep);}
+.comp-pos-r{font-size:13px;line-height:1.6;color:var(--ink-soft);margin-bottom:18px;font-weight:500;}
+.comp-sw-r{display:grid;gap:12px;margin-bottom:18px;}
+.sw-label-r{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.sw-label-r.up::before{content:'↑';font-size:13px;}
+.sw-label-r.dn::before{content:'↓';font-size:13px;}
+.sw-list-r{list-style:none;}
+.sw-list-r li{font-size:12.5px;line-height:1.5;padding:3px 0 3px 14px;position:relative;color:var(--ink-soft);}
+.sw-list-r li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:1.5px;background:var(--ink);}
+.comp-gap-r{background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;}
+.comp-card-r.c3r .comp-gap-r{background:var(--sun);}
+.gap-label-r{font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.gap-label-r::before{content:'⚑';color:var(--coral);font-size:12px;}
+.gap-text-r{font-size:12.5px;line-height:1.55;font-weight:500;}
+
+.dual-grid-r{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;}
+.dual-card-r{border:var(--frame-border);border-radius:var(--frame-radius);padding:36px 40px;box-shadow:6px 6px 0 var(--ink);position:relative;overflow:hidden;}
+.dual-card-r.white{background:var(--sky);}
+.dual-card-r.moat{background:var(--grape);color:var(--cream);}
+.dual-card-r::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;border:2.5px solid var(--ink);}
+.dual-card-r.white::before{background:var(--cream);}
+.dual-card-r.moat::before{background:var(--sun);}
+.dual-label-r{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;position:relative;z-index:2;}
+.dual-card-r.moat .dual-label-r{opacity:0.9;}
+.dual-headline-r{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:24px;line-height:1.2;margin-bottom:14px;position:relative;z-index:2;letter-spacing:-0.01em;}
+.dual-headline-r strong{font-style:normal;font-weight:800;}
+.dual-body-r{font-size:14px;line-height:1.75;position:relative;z-index:2;}
+.dual-card-r.moat .dual-body-r{opacity:0.92;}
+
+.va-grid-r{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.va-panel-r{background:var(--cream-deep);border:var(--frame-border);border-radius:var(--frame-radius);padding:32px 36px;box-shadow:6px 6px 0 var(--ink);}
+.va-head-r{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.va-icon-r{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;}
+.va-panel-r.risk .va-icon-r{background:var(--coral);color:var(--cream);}
+.va-panel-r.gain .va-icon-r{background:var(--sage);color:var(--cream);}
+.va-head-text-r{font-family:'Fraunces',serif;font-weight:800;font-size:22px;letter-spacing:-0.01em;}
+.va-list-r{list-style:none;}
+.va-list-r li{font-size:14px;line-height:1.6;padding:11px 0 11px 22px;position:relative;color:var(--ink-soft);border-bottom:1px dashed rgba(31,26,20,0.2);}
+.va-list-r li:last-child{border-bottom:none;}
+.va-list-r li::before{position:absolute;left:0;top:11px;font-weight:800;font-size:15px;}
+.va-panel-r.risk li::before{content:'↓';color:var(--coral-deep);}
+.va-panel-r.gain li::before{content:'↑';color:var(--sage-deep);}
+
+.pillars-grid-r{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.pillar-r{border:var(--frame-border);border-radius:var(--frame-radius);padding:30px 30px 26px;box-shadow:6px 6px 0 var(--ink);transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden;}
+.pillar-r:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+.pillar-r.p1r{background:var(--sun);}
+.pillar-r.p2r{background:var(--hot-pink);color:var(--cream);}
+.pillar-r.p3r{background:var(--sky);}
+.pillar-r.p4r{background:var(--sage);color:var(--cream);}
+.pillar-r.p5r{background:var(--coral);color:var(--cream);}
+.pillar-head-r{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:10px;}
+.pillar-cat-r{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;}
+.pillar-r.p2r .pillar-cat-r,.pillar-r.p4r .pillar-cat-r,.pillar-r.p5r .pillar-cat-r{opacity:0.9;}
+.pillar-badge-r{background:var(--ink);color:var(--cream);border-radius:100px;padding:5px 10px;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;}
+.pillar-badge-r.critical{background:var(--coral-deep);}
+.pillar-badge-r.strong{background:var(--sage-deep);}
+.pillar-r.p2r .pillar-badge-r.watch,.pillar-r.p4r .pillar-badge-r.watch,.pillar-r.p5r .pillar-badge-r.watch{background:var(--cream);color:var(--ink);}
+.pillar-headline-r{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:22px;line-height:1.15;margin-bottom:14px;letter-spacing:-0.01em;}
+.pillar-headline-r strong{font-style:normal;font-weight:800;}
+.pillar-insight-r{font-size:13.5px;line-height:1.65;margin-bottom:16px;}
+.pillar-r.p1r .pillar-insight-r,.pillar-r.p3r .pillar-insight-r{color:var(--ink-soft);}
+.pillar-r.p2r .pillar-insight-r,.pillar-r.p4r .pillar-insight-r,.pillar-r.p5r .pillar-insight-r{opacity:0.94;}
+.pillar-actions-r{list-style:none;border-top:1.5px solid rgba(31,26,20,0.2);padding-top:12px;}
+.pillar-r.p2r .pillar-actions-r,.pillar-r.p4r .pillar-actions-r,.pillar-r.p5r .pillar-actions-r{border-top-color:rgba(247,237,213,0.3);}
+.pillar-actions-r li{font-size:12.5px;line-height:1.5;padding:7px 0 7px 18px;position:relative;font-weight:500;}
+.pillar-actions-r li::before{content:'→';position:absolute;left:0;top:7px;font-size:14px;font-weight:800;}
+
+.scenario-float{position:fixed;bottom:30px;right:30px;z-index:100;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border:2.5px solid var(--ink);border-radius:100px;padding:16px 26px;font-family:'Figtree',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;box-shadow:5px 5px 0 var(--sun);transition:transform 0.2s,box-shadow 0.2s;border:2.5px solid var(--ink);}
+.scenario-float:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--sun);}
+.scenario-float::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--sun);animation:pulse 2s infinite;}
+
+/* ══════════════════════════════════════════════════
+   CHAT SCREEN
+══════════════════════════════════════════════════ */
+#screen-chat{padding-top:56px;min-height:100vh;display:none;flex-direction:column;}
+#screen-chat.active{display:flex;}
+.chat-wrap{flex:1;display:flex;flex-direction:column;max-width:820px;margin:0 auto;width:100%;padding:28px 28px 0;position:relative;z-index:5;}
+.chat-head{background:var(--grape);color:var(--cream);border:var(--frame-border);border-radius:var(--frame-radius);padding:22px 32px;margin-bottom:18px;box-shadow:5px 5px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;}
+.chat-head-left{display:flex;align-items:center;gap:14px;}
+.chat-icon{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--cream);background:var(--sun);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--ink);}
+.chat-title{font-family:'Fraunces',serif;font-weight:800;font-size:20px;letter-spacing:-0.01em;}
+.chat-sub{font-size:12px;opacity:0.85;font-weight:500;}
+.chat-ctx{background:rgba(247,237,213,0.2);border:1.5px solid rgba(247,237,213,0.3);border-radius:100px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.chat-body{flex:1;padding:8px 0 28px;display:flex;flex-direction:column;gap:16px;}
+.chat-msg{display:flex;flex-direction:column;gap:6px;animation:rise 0.5s ease;}
+.chat-msg.user{align-items:flex-end;}
+.chat-msg.assistant{align-items:flex-start;}
+.msg-role{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-ghost);font-weight:700;padding:0 6px;}
+.msg-bubble{max-width:88%;padding:18px 22px;border-radius:22px;font-size:14.5px;line-height:1.7;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);}
+.chat-msg.user .msg-bubble{background:var(--sun);color:var(--ink);border-bottom-right-radius:6px;}
+.chat-msg.assistant .msg-bubble{background:var(--cream);color:var(--ink);border-bottom-left-radius:6px;}
+.msg-bubble strong{background:var(--hot-pink);color:var(--cream);padding:1px 6px;border-radius:4px;}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.chat-sugg{background:var(--cream-deep);border:2px solid var(--ink);border-radius:100px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;box-shadow:2px 2px 0 var(--ink);}
+.chat-sugg:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);background:var(--sun);}
+.chat-footer{position:sticky;bottom:0;background:var(--cream);border-top:2.5px solid var(--ink);padding:18px 28px;margin:0 -28px;z-index:10;}
+.chat-input-row{display:flex;gap:10px;max-width:820px;margin:0 auto;}
+.chat-input{flex:1;background:var(--cream-deep);border:2.5px solid var(--ink);border-radius:100px;padding:14px 22px;font-family:'Figtree',sans-serif;font-size:14px;outline:none;box-shadow:3px 3px 0 var(--ink);transition:all 0.15s;}
+.chat-input:focus{background:var(--cream);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.chat-send{background:var(--coral);color:var(--cream);border:2.5px solid var(--ink);border-radius:100px;padding:14px 26px;font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:all 0.15s;}
+.chat-send:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+
+/* Animations */
+.rise{opacity:0;transform:translateY(20px);animation:rise 0.7s cubic-bezier(0.4,0,0.2,1) forwards;}
+.d0{animation-delay:0.05s;}.d1{animation-delay:0.15s;}.d2{animation-delay:0.25s;}.d3{animation-delay:0.35s;}.d4{animation-delay:0.45s;}.d5{animation-delay:0.55s;}.d6{animation-delay:0.65s;}.d7{animation-delay:0.75s;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;gap:60px;}
+  .hero-title{font-size:58px;}
+  .hero-visual{height:360px;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .feats-grid{grid-template-columns:1fr 1fr;}
+  .feat-1{grid-column:1/-1;grid-row:1;min-height:auto;}
+  .feat-2,.feat-3,.feat-4,.feat-5{grid-column:auto;grid-row:auto;}
+  .tiers-grid{grid-template-columns:1fr;}
+  .tier.featured{transform:none;}
+  .comps-grid-r,.pillars-grid-r{grid-template-columns:1fr 1fr;}
+  .hero-r{grid-template-columns:1fr;}
+}
+@media (max-width:700px){
+  .section{padding:70px 22px;}
+  .hero-section{padding-top:110px;}
+  .hero-title{font-size:44px;}
+  .sec-head{font-size:36px;}
+  .final-head{font-size:40px;}
+  .topnav{padding:0 16px;}
+  .tn-link{display:none;}
+  .tn-link.stay{display:block;}
+  .how-grid,.feats-grid{grid-template-columns:1fr;}
+  .feat-1{min-height:auto;}
+  .results-body{padding:28px 20px 100px;}
+  .comps-grid-r,.pillars-grid-r,.dual-grid-r,.va-grid-r{grid-template-columns:1fr;}
+  .hero-main-r,.hero-side-r{padding:32px 28px;}
+  .hero-product-r{font-size:38px;}
+  .diff-card-r{grid-template-columns:1fr;gap:20px;padding:32px;}
+  .diff-score-num-r{font-size:100px;}
+  .form-card{padding:36px 28px;}
+  .form-question{font-size:30px;}
+  .form-fields.two{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     TOP NAV (frozen, scroll-aware)
+════════════════════════════════════════ -->
+<nav class="topnav" id="topnav">
+  <a href="#" class="topnav-brand" onclick="goTo('landing');return false;">RACK<span>SCOPE</span></a>
+  <div class="topnav-links">
+    <button class="tn-link active" data-nav="hero" onclick="goTo('landing','hero')">Home</button>
+    <button class="tn-link" data-nav="how" onclick="goTo('landing','how')">How It Works</button>
+    <button class="tn-link" data-nav="features" onclick="goTo('landing','features')">Features</button>
+    <button class="tn-link" data-nav="pricing" onclick="goTo('landing','pricing')">Pricing</button>
+    <button class="tn-link" onclick="goTo('form')" style="margin-left:8px;">Form Demo</button>
+    <button class="tn-link" onclick="goTo('loading')">Loading</button>
+    <button class="tn-link" onclick="goTo('results')">Results</button>
+    <button class="tn-link" onclick="goTo('chat')">Chat</button>
+    <button class="tn-cta" onclick="goTo('form')">Run Audit →</button>
+  </div>
+</nav>
+
+<!-- Ambient blobs -->
+<div class="ambient">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="blob b5"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LANDING PAGE
+════════════════════════════════════════ -->
+<main id="screen-landing" class="screen active">
+
+  <!-- Hero -->
+  <section class="section hero-section" id="sec-hero">
+    <svg class="float-deco fd-sun-sm" width="54" height="54" viewBox="0 0 54 54" fill="none">
+      <circle cx="27" cy="27" r="12" fill="#F5B730" stroke="#1F1A14" stroke-width="2.5"/>
+      <g stroke="#1F1A14" stroke-width="2.5" stroke-linecap="round">
+        <line x1="27" y1="4" x2="27" y2="12"/><line x1="27" y1="42" x2="27" y2="50"/>
+        <line x1="4" y1="27" x2="12" y2="27"/><line x1="42" y1="27" x2="50" y2="27"/>
+        <line x1="11" y1="11" x2="17" y2="17"/><line x1="37" y1="37" x2="43" y2="43"/>
+        <line x1="43" y1="11" x2="37" y2="17"/><line x1="17" y1="37" x2="11" y2="43"/>
+      </g>
+    </svg>
+    <svg class="float-deco fd-squiggle" width="60" height="32" viewBox="0 0 60 32" fill="none">
+      <path d="M3 16 Q12 2, 21 16 T39 16 T57 16" stroke="#E4569D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Apparel intelligence · In your pocket</div>
+        <h1 class="hero-title rise d0">Think like an <strong>apparel strategist.</strong> <span class="u">Without</span> becoming one.</h1>
+        <p class="hero-body rise d1">Rackscope runs a complete competitive brand audit on any apparel concept in under 60 seconds. Built for ambitious students, junior brand folks, and founders who want the real answer — fast, sharp, and actually useful.</p>
+        <div class="hero-cta rise d2">
+          <button class="btn btn-coral btn-lg" onclick="goTo('form')">Run Your First Audit →</button>
+          <button class="btn btn-ghost" onclick="goTo('results')">See Sample Output</button>
+        </div>
+        <div class="hero-trust rise d3">
+          <div class="trust-avs">
+            <div class="trust-av">MB</div>
+            <div class="trust-av">SA</div>
+            <div class="trust-av">RK</div>
+            <div class="trust-av">+</div>
+          </div>
+          <div class="trust-text">Trusted by <b>2,400+ students</b> across UBC, NYU, Ivey,<br>Wharton, and INSEAD.</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-card hv-1">
+          <div class="hvc-label">Verdict</div>
+          <div class="hvc-head"><strong>Proceed.</strong> With sharpening.</div>
+        </div>
+        <div class="hv-card hv-2">
+          <div class="hvc-label">Differentiation</div>
+          <div class="hvc-num">72</div>
+          <div class="hvc-bar"><div class="hvc-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="hv-card hv-3">
+          <div class="hvc-label">Competitor · Arc'teryx</div>
+          <div class="hvc-head">High threat. <em>Attack the minimalism lane.</em></div>
+        </div>
+        <div class="hv-card hv-4">
+          <div class="hvc-label">White Space</div>
+          <div class="hvc-head"><strong>Modern minimalism</strong> — the unowned lane.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-section" id="sec-how">
+    <div class="how-wrap">
+      <div class="sec-eyebrow">◆ The Method</div>
+      <h2 class="sec-head">Built around <span class="u">real</span> apparel strategy frameworks. Not <strong>AI fluff.</strong></h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <div class="how-title">Tell Us The Product</div>
+          <p class="how-body">Six thoughtful sections covering product basics, positioning, competitors, market, stage, and unit economics. Takes about five minutes.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <div class="how-title">Name Your Rivals</div>
+          <p class="how-body">Drop in three real competitors. The audit is heavily weighted toward competitive landscape — this is where it earns its keep.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <div class="how-title">Get The Audit</div>
+          <p class="how-body">Strategic verdict, white space, differentiation score, competitor-by-competitor gap analysis, and five strategic pillars.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">04</div>
+          <div class="how-title">Stress-Test Ideas</div>
+          <p class="how-body">Scenario mode lets you ask follow-ups against your full audit context. What if I change price? Pivot channels? Rebrand?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section feats-section" id="sec-features">
+    <div class="sec-eyebrow">◇ What You Get</div>
+    <h2 class="sec-head">Five ways Rackscope <strong>sharpens</strong> your <em>thinking.</em></h2>
+    <div class="feats-grid">
+      <div class="feat feat-1">
+        <div class="feat-top">
+          <div class="feat-label">Signature Output</div>
+          <h3 class="feat-head">Competitor-by-competitor <strong>gap analysis</strong> — the kind strategy consultants actually write.</h3>
+          <p class="feat-body">For every named competitor, Rackscope surfaces their specific strengths, weaknesses, threat level, and the concrete opportunity gap your brand can exploit against them. No generic "know your competition" advice. Actual, named, actionable intelligence.</p>
+        </div>
+        <div class="feat-visual">
+          <div class="btn btn-cream btn-sm">View Sample →</div>
+        </div>
+      </div>
+      <div class="feat feat-2">
+        <div class="feat-label">Differentiation Score</div>
+        <h3 class="feat-head">A <strong>0-100</strong> read on where you sit.</h3>
+        <p class="feat-body">With honest rationale on what earns points and what costs them.</p>
+      </div>
+      <div class="feat feat-3">
+        <div class="feat-label">White Space Map</div>
+        <h3 class="feat-head">The <strong>unowned</strong> lane you can claim.</h3>
+        <p class="feat-body">Specific positioning territory, not vague suggestions.</p>
+      </div>
+      <div class="feat feat-4">
+        <div class="feat-label">5 Strategic Pillars</div>
+        <h3 class="feat-head">Distribution. Marketing. <strong>Legal. Financial.</strong> Innovation.</h3>
+        <p class="feat-body">Each with priority flag and three specific actions.</p>
+      </div>
+      <div class="feat feat-5">
+        <div class="feat-label">Scenario Mode</div>
+        <h3 class="feat-head">Stress-test every <strong>"what if."</strong></h3>
+        <p class="feat-body">Chat with your audit data loaded as context.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testi-section">
+    <div class="testi-wrap">
+      <div class="testi-label">◆ What People Are Saying</div>
+      <p class="testi-quote">I used Rackscope to audit my concept for a apparel case comp. The competitive analysis was sharper than anything I got from three rounds of feedback with my study group. Won third place.</p>
+      <div class="testi-attr">
+        <div class="testi-av">MR</div>
+        <div>
+          <div class="testi-who">Maya R.</div>
+          <div class="testi-role">BCom '27 · Ivey Business School</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section pricing-section" id="sec-pricing">
+    <div class="sec-eyebrow">◇ Pricing</div>
+    <h2 class="sec-head">Three tiers. <strong>Pick your lane.</strong></h2>
+    <div class="tiers-grid">
+
+      <div class="tier">
+        <h3 class="tier-name">Free</h3>
+        <div class="tier-audience">For students · Dipping in</div>
+        <div class="tier-price"><span class="tier-price-amt">$0</span><span class="tier-price-per">/ forever</span></div>
+        <p class="tier-desc">Enough to audit your first side project, case comp, or class concept. No credit card required.</p>
+        <ul class="tier-feats">
+          <li>1 audit per month</li>
+          <li>Full 6-section input form</li>
+          <li>Complete competitive landscape</li>
+          <li>All 5 strategic pillars</li>
+          <li>5 scenario chat messages</li>
+          <li class="locked">Save & compare audits</li>
+          <li class="locked">PDF export</li>
+          <li class="locked">Retailer readiness score</li>
+        </ul>
+        <button class="btn btn-cream tier-cta" onclick="goTo('form')">Start Free</button>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-ribbon">★ Most Popular</div>
+        <h3 class="tier-name">Pro</h3>
+        <div class="tier-audience">For students · Going deeper</div>
+        <div class="tier-price"><span class="tier-price-amt">$19</span><span class="tier-price-per">/ month</span></div>
+        <p class="tier-desc">For case comps, brand applications, and the side hustle you're actually serious about.</p>
+        <ul class="tier-feats">
+          <li>Unlimited audits</li>
+          <li>Unlimited scenario chat</li>
+          <li>Save & compare up to 5 audits</li>
+          <li>PDF export — deck-ready</li>
+          <li>Competitor tracking over time</li>
+          <li>Brand score history</li>
+          <li class="locked">Retailer readiness score</li>
+          <li class="locked">Investor one-pager</li>
+        </ul>
+        <button class="btn btn-ink tier-cta" onclick="goTo('form')">Go Pro →</button>
+      </div>
+
+      <div class="tier">
+        <h3 class="tier-name">Founder</h3>
+        <div class="tier-audience">For founders · Professionals · Consultants</div>
+        <div class="tier-price"><span class="tier-price-amt">$49</span><span class="tier-price-per">/ month</span></div>
+        <p class="tier-desc">Everything, unlocked. For actual brand rollout — not just thinking about it.</p>
+        <ul class="tier-feats">
+          <li>Everything in Pro</li>
+          <li>Investor-ready one-pager export</li>
+          <li>Category benchmarking</li>
+          <li>Retailer readiness score</li>
+          <li>Multiple brand workspaces</li>
+          <li>Client sharing links</li>
+          <li>Bulk audit running</li>
+          <li>Custom prompt tuning</li>
+        </ul>
+        <button class="btn btn-coral tier-cta" onclick="goTo('form')">Go Founder →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="final-wrap">
+      <h2 class="final-head">One audit away from <strong>actually</strong> knowing.</h2>
+      <p class="final-body">Stop guessing whether your apparel concept has legs. Run your first audit in under 5 minutes. Free, no credit card, no catch.</p>
+      <button class="btn btn-sun btn-lg final-cta-btn" onclick="goTo('form')">Run Your First Audit →</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 Rackscope · Made for apparel builders · <a href="#" style="color:var(--ink);">Terms</a> · <a href="#" style="color:var(--ink);">Privacy</a>
+  </footer>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     FORM SCREEN
+════════════════════════════════════════ -->
+<main id="screen-form" class="screen">
+  <div class="form-bg step-0" id="form-bg"></div>
+  <div class="form-progress" id="form-progress"></div>
+
+  <div class="form-stage">
+    <!-- Steps will be injected here -->
+    <div id="form-steps-container"></div>
+  </div>
+</main>
+
+<!-- ════════════════════════════════════════
+     LOADING SCREEN
+════════════════════════════════════════ -->
+<main id="screen-loading" class="screen">
+  <div class="load-card">
+    <div class="load-emoji">
+      <div class="load-shape"></div>
+      <div class="load-shape"></div>
+      <div class="load-shape"></div>
+      <div class="load-shape"></div>
+    </div>
+    <h2 class="load-title">Running your <strong>audit</strong>...</h2>
+    <p class="load-sub">Strategic recommendations, incoming.</p>
+    <div class="load-steps" id="load-steps">
+      <div class="load-step done"><div class="load-step-ic"></div>Analyzing brand positioning</div>
+      <div class="load-step done"><div class="load-step-ic"></div>Mapping competitive landscape</div>
+      <div class="load-step active"><div class="load-step-ic"></div>Identifying white space opportunities</div>
+      <div class="load-step"><div class="load-step-ic"></div>Evaluating distribution readiness</div>
+      <div class="load-step"><div class="load-step-ic"></div>Assessing financial viability</div>
+      <div class="load-step"><div class="load-step-ic"></div>Compiling strategic recommendations</div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════════════════════════
+     RESULTS SCREEN
+════════════════════════════════════════ -->
+<main id="screen-results" class="screen">
+  <div class="results-body">
+    <section class="hero-r">
+      <div class="hero-main-r rise d0">
+        <div class="hero-tag-r">Strategic Audit · May 2026</div>
+        <h1 class="hero-product-r">Premium technical <em>alpine</em><br><strong>shell jacket</strong> — audit №01</h1>
+        <p class="hero-meta-r">Pre-launch technical outdoor shell built around alpine pursuits, weather discipline, and minimal aesthetic restraint. Three-layer Gore-Tex Pro, PFC-free DWR, recycled face fabric. Analyzed against Arc'teryx, Patagonia, and Norrøna in the premium technical outdoor segment.</p>
+        <div class="hero-actions-r">
+          <button class="btn btn-sun">Export PDF →</button>
+          <button class="btn btn-cream">Save Audit</button>
+          <button class="btn btn-ghost" onclick="goTo('landing')">New Audit</button>
+        </div>
+      </div>
+      <aside class="hero-side-r rise d1">
+        <div class="verdict-top-r">
+          <div class="verdict-label-r">Strategic Verdict</div>
+          <div class="verdict-signal-r"><span class="dot"></span> Proceed with Sharpening</div>
+        </div>
+        <h2 class="verdict-headline-r">A <em>rare</em> tier-ladder gap — but technical credibility needs receipts before wholesale.</h2>
+      </aside>
+    </section>
+
+    <div class="sec-marker rise d2">
+      <span class="sec-num-r">01</span>
+      <h3 class="sec-title-r">The <strong>Competitive</strong> Landscape</h3>
+      <span class="sec-arrow">↘</span>
+    </div>
+
+    <div class="comp-intro-r rise d2">
+      <p>The technical outdoor category is consolidating around a smaller cohort of premium players who control tier laddering, fabric IP, and MSRP discipline. <strong>Performance brands</strong> (Arc'teryx, Norrøna) own pure technical credibility, while <strong>values-led players</strong> (Patagonia) own the sustainability narrative. The intersection — minimalist, technically uncompromising, sustainably credible — is open but contested.</p>
+      <p>The dominant players each own one position. Arc'teryx owns technical purity at a price ceiling. Patagonia owns sustainability and brand mission. Norrøna owns alpine heritage in a niche. None have credibly bridged premium technical execution with a clean, modern, design-forward aesthetic that doesn't lean on heritage. The lane is <strong>wide open</strong>.</p>
+    </div>
+
+    <div class="diff-card-r rise d3">
+      <div class="diff-score-r">
+        <span class="diff-score-num-r">72</span>
+        <div class="diff-score-label-r">/ 100</div>
+      </div>
+      <div class="diff-info-r">
+        <h4 class="diff-title-r">You're in a <strong>real</strong> white space, but the <em>reason to believe</em> needs sharpening.</h4>
+        <div class="diff-bar-r"><div class="diff-bar-fill-r" style="width:72%"></div></div>
+        <p class="diff-rationale-r">The minimalist + technical intersection is genuinely underserved territory — that earns serious points. What costs points: the design language hasn't fully committed to one specific aesthetic lane, technical claims need clinical-grade substantiation, and the brand world (founder narrative, photography direction) hasn't been crystallized enough to differentiate clearly from Norse Projects-coded peers.</p>
+      </div>
+    </div>
+
+    <div class="comps-grid-r">
+      <div class="comp-card-r c1r rise d4">
+        <div class="comp-top-r"><div class="comp-name-r">Arc'teryx</div><div class="threat-stamp-r high">High Threat</div></div>
+        <p class="comp-pos-r">The category-defining technical outdoor brand. Tier laddering discipline, MSRP integrity, and unmatched fabric IP.</p>
+        <div class="comp-sw-r">
+          <div><div class="sw-label-r up">Strengths</div><ul class="sw-list-r"><li>Definitional brand in technical outdoor — Alpha/Beta/Gamma/Zeta tier ladder</li><li>Iron-clad MSRP discipline. Almost zero markdown.</li></ul></div>
+          <div><div class="sw-label-r dn">Weaknesses</div><ul class="sw-list-r"><li>Pricing ceiling assumes consumer pre-education — gatekeepy</li><li>Lifestyle/streetwear crossover diluting performance purity</li></ul></div>
+        </div>
+        <div class="comp-gap-r"><div class="gap-label-r">Opportunity Gap</div><div class="gap-text-r">Position deeper into pure alpine performance. Their lifestyle drift opens an opportunity for the technical purist.</div></div>
+      </div>
+      <div class="comp-card-r c2r rise d5">
+        <div class="comp-top-r"><div class="comp-name-r">Patagonia</div><div class="threat-stamp-r">Medium Threat</div></div>
+        <p class="comp-pos-r">Sustainability-led technical outdoor. Mission-driven brand world, repair program leadership, deep retail relationships.</p>
+        <div class="comp-sw-r">
+          <div><div class="sw-label-r up">Strengths</div><ul class="sw-list-r"><li>Worn Wear and Footprint Chronicles set the sustainability bar</li><li>Owns the "values-aligned consumer" segment</li></ul></div>
+          <div><div class="sw-label-r dn">Weaknesses</div><ul class="sw-list-r"><li>Technical performance positioning has softened over time</li><li>Sustainability messaging crowding out product narrative</li></ul></div>
+        </div>
+        <div class="comp-gap-r"><div class="gap-label-r">Opportunity Gap</div><div class="gap-text-r">They speak to values and lifestyle. Lean harder into pure technical credentials and alpine specificity.</div></div>
+      </div>
+      <div class="comp-card-r c3r rise d6">
+        <div class="comp-top-r"><div class="comp-name-r">Norrøna</div><div class="threat-stamp-r high">High Threat</div></div>
+        <p class="comp-pos-r">Norwegian heritage technical brand. Cult following among serious alpinists, premium pricing discipline, distinctive aesthetic.</p>
+        <div class="comp-sw-r">
+          <div><div class="sw-label-r up">Strengths</div><ul class="sw-list-r"><li>Genuine alpine credibility from heritage and origin story</li><li>Premium pricing discipline — outlet exposure minimal</li></ul></div>
+          <div><div class="sw-label-r dn">Weaknesses</div><ul class="sw-list-r"><li>Limited North American distribution presence</li><li>Brand awareness gap outside dedicated alpine community</li></ul></div>
+        </div>
+        <div class="comp-gap-r"><div class="gap-label-r">Opportunity Gap</div><div class="gap-text-r">Build North American visibility while they're still distribution-thin. Speak directly to the serious alpinist they cater to.</div></div>
+      </div>
+    </div>
+
+    <div class="dual-grid-r">
+      <div class="dual-card-r white rise d4">
+        <div class="dual-label-r">◇ White Space</div>
+        <h4 class="dual-headline-r"><strong>Modern alpine minimalism</strong> for the design-literate <em>technical purist.</em></h4>
+        <p class="dual-body-r">The technical outdoor brand for serious users who want uncompromised performance without the dad-coded aesthetic of legacy outdoor or the fashion drift of premium contemporary. Not Arc'teryx-bro. Not Patagonia-mission. A new third lane — quietly technical, design-forward, MSRP-disciplined. The discerning alpinist and minimalist outdoor consumer.</p>
+      </div>
+      <div class="dual-card-r moat rise d5">
+        <div class="dual-label-r">◆ Competitive Moat</div>
+        <h4 class="dual-headline-r">Fabric IP <strong>plus tier ladder</strong> discipline as the <em>durable edge.</em></h4>
+        <p class="dual-body-r">The moat isn't one product — it's a defensible tier architecture (entry/mid/pro) layered with proprietary fabric R&D and uncompromising MSRP discipline. If you nail the technical substantiation while maintaining design distinctiveness and resisting markdown, competitors can't flank you without abandoning their brand DNA. Protect it with patents on construction methods and supply lock-in with key fabric mills.</p>
+      </div>
+    </div>
+
+    <div class="va-grid-r">
+      <div class="va-panel-r risk rise d6">
+        <div class="va-head-r"><div class="va-icon-r">!</div><div class="va-head-text-r">Vulnerabilities</div></div>
+        <ul class="va-list-r">
+          <li>No wholesale relationships yet — competitors have 5+ year retailer trust</li>
+          <li>Tier-ladder positioning takes time to educate — single-benefit messaging easier to land</li>
+          <li>Premium fabric sourcing (Gore-Tex Pro, recycled face) will pressure COGS hard</li>
+        </ul>
+      </div>
+      <div class="va-panel-r gain rise d7">
+        <div class="va-head-r"><div class="va-icon-r">+</div><div class="va-head-text-r">Advantages</div></div>
+        <ul class="va-list-r">
+          <li>Genuinely unowned positioning in a stable, premium-resilient category</li>
+          <li>Recycled face fabric + PFC-free is a credible parity point with Patagonia's sustainability lead</li>
+          <li>Specialty retailer appetite for fresh premium technical entrants is unusually high — Backcountry/SSENSE buyer access open</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-marker rise d4">
+      <span class="sec-num-r">02</span>
+      <h3 class="sec-title-r">The <strong>Strategic</strong> Pillars</h3>
+      <span class="sec-arrow">↘</span>
+    </div>
+
+    <div class="pillars-grid-r">
+      <div class="pillar-r p1r rise d5">
+        <div class="pillar-head-r"><div class="pillar-cat-r">Distribution</div><div class="pillar-badge-r critical">Critical</div></div>
+        <h4 class="pillar-headline-r">Go <strong>DTC-first</strong>, then earn key specialty <em>wholesale proof.</em></h4>
+        <p class="pillar-insight-r">Wholesale at pre-launch is brand-dilutive without proven demand. Build editorial credibility through DTC + earned media, then earn 1-2 specialty pickups (End. Clothing, Backcountry, REI) before chasing broader wholesale.</p>
+        <ul class="pillar-actions-r"><li>Launch DTC with limited-drop scarcity model</li><li>Target Highsnobiety / Hypebeast editorial coverage pre-launch</li><li>Build End./SSENSE buyer relationships 6 months ahead</li></ul>
+      </div>
+      <div class="pillar-r p2r rise d6">
+        <div class="pillar-head-r"><div class="pillar-cat-r">Marketing & Brand</div><div class="pillar-badge-r watch">Watch</div></div>
+        <h4 class="pillar-headline-r">Lock the <em>tier ladder.</em> Technical claims need <strong>receipts.</strong></h4>
+        <p class="pillar-insight-r">"Modern alpine minimalism" is evocative but soft. Technical claims need clinical-grade substantiation (waterproof rating, breathability index, fabric provenance). The aesthetic must commit to one specific design lane — minimalism requires discipline, not absence.</p>
+        <ul class="pillar-actions-r"><li>Publish full fabric specs (membrane, hydrostatic head, MVTR)</li><li>Commit to one specific design lane — Norse Projects-coded vs Acronym-coded</li><li>Build founder-led content around the "why this jacket"</li></ul>
+      </div>
+      <div class="pillar-r p3r rise d5">
+        <div class="pillar-head-r"><div class="pillar-cat-r">Financial Viability</div><div class="pillar-badge-r critical">Critical</div></div>
+        <h4 class="pillar-headline-r">Premium fabrics + ethical manufacturing will <strong>squeeze margins hard.</strong></h4>
+        <p class="pillar-insight-r">Your 50-55% target margin is aggressive for this fabric and construction spec. Gore-Tex Pro plus PFC-free DWR plus ethical manufacturing will push COGS hard. DTC pricing flexibility helps, wholesale margin will be tight.</p>
+        <ul class="pillar-actions-r"><li>Model unit economics at full-price DTC, wholesale, and outlet scenarios</li><li>Price at minimum $850 DTC to preserve margin and tier signal</li><li>Negotiate fabric mill minimums before locking colorway count</li></ul>
+      </div>
+      <div class="pillar-r p4r rise d6">
+        <div class="pillar-head-r"><div class="pillar-cat-r">Legal & Compliance</div><div class="pillar-badge-r watch">Watch</div></div>
+        <h4 class="pillar-headline-r"><em>Sustainability</em> claims are where regulators <strong>bite.</strong></h4>
+        <p class="pillar-insight-r">Recycled content percentages and PFC-free claims face tightening scrutiny in EU and emerging in NA. You'll need third-party verification (bluesign, Fair Trade Certified sewn) or specific traceability documentation.</p>
+        <ul class="pillar-actions-r"><li>Map every sustainability claim to verifiable third-party data</li><li>Pursue bluesign certification pre-launch</li><li>Defer B Corp certification to year 2</li></ul>
+      </div>
+      <div class="pillar-r p5r rise d5">
+        <div class="pillar-head-r"><div class="pillar-cat-r">Innovation & Portfolio</div><div class="pillar-badge-r strong">Strong</div></div>
+        <h4 class="pillar-headline-r">Launch with <strong>one hero piece.</strong> Resist <em>collection sprawl.</em></h4>
+        <p class="pillar-insight-r">At pre-launch with cut-and-sew dependency, 3+ pieces spreads thin capital across unproven demand. Commit to one hero shell that becomes shorthand for the brand — like Acronym's J1A or Stone Island Shadow Project's technical anchors.</p>
+        <ul class="pillar-actions-r"><li>Pick one hero shell and commit hard through two seasons</li><li>Test piece #2 (mid-layer) in DTC before wholesale expansion</li><li>Reserve capital for brand building, not collection sprawl</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <button class="scenario-float" onclick="goTo('chat')">Scenario Mode →</button>
+</main>
+
+<!-- ════════════════════════════════════════
+     CHAT SCREEN
+════════════════════════════════════════ -->
+<main id="screen-chat" class="screen">
+  <div class="chat-wrap">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="chat-icon">✦</div>
+        <div>
+          <div class="chat-title">Scenario Mode</div>
+          <div class="chat-sub">Full audit context loaded</div>
+        </div>
+      </div>
+      <div class="chat-ctx">Premium Alpine Shell · Pre-launch</div>
+    </div>
+
+    <div class="chat-body">
+      <div class="chat-msg assistant">
+        <div class="msg-role">Rackscope</div>
+        <div class="msg-bubble">Scenario mode is active — your full brand audit is loaded as context. Ask me anything you want to stress-test: pricing changes, channel pivots, head-to-head competitor plays, positioning shifts. I'll answer against your brand's actual constraints.</div>
+        <div class="chat-suggestions">
+          <button class="chat-sugg">What if I priced at $700 instead of $850?</button>
+          <button class="chat-sugg">Skip wholesale entirely?</button>
+          <button class="chat-sugg">Reposition against Stone Island instead?</button>
+        </div>
+      </div>
+
+      <div class="chat-msg user">
+        <div class="msg-role">You</div>
+        <div class="msg-bubble">What changes if I go DTC-first instead of retail?</div>
+      </div>
+
+      <div class="chat-msg assistant">
+        <div class="msg-role">Rackscope</div>
+        <div class="msg-bubble">Going DTC-first actually strengthens most of your audit rather than weakening it. At pre-launch stage with cut-and-sew dependency and margin pressure, wholesale is capital-intensive and brand-dilutive — you need editorial credibility and proven demand before paying for retail wall space. <strong>Three shifts</strong> would make sense: reprice at $850-950 DTC (full-price tolerance is higher direct than wholesale), build a limited-drop scarcity model to offset higher CAC, and plan to earn into wholesale via Highsnobiety/SSENSE coverage as proof-of-cultural-traction. Your Arc'teryx and Norrøna threat analysis holds either way, but white space becomes more defensible because you're not competing on retail wall — you're competing on brand storytelling and product editorial. The risk is slower scale. If you're running on seed funding with 18-month runway, DTC-first is almost certainly the sharper move.</div>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask anything about your brand strategy..." onkeydown="onChatKey(event)">
+        <button class="chat-send" id="chat-send" onclick="sendChat()">Send →</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ═══════════════════════════════════════
+// SCREEN NAVIGATION
+// ═══════════════════════════════════════
+function goTo(screen, sectionId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+
+  // Show/hide scenario float + some nav items based on screen
+  const topnav = document.getElementById('topnav');
+  if (screen === 'landing') {
+    topnav.style.display = 'flex';
+  } else {
+    topnav.style.display = 'flex';
+  }
+
+  if (screen === 'form') {
+    initForm();
+  }
+  if (sectionId) {
+    setTimeout(() => {
+      const el = document.getElementById('sec-' + sectionId);
+      if (el) el.scrollIntoView({behavior:'smooth'});
+    }, 100);
+  }
+}
+
+// ═══════════════════════════════════════
+// SCROLL-AWARE NAV (landing only)
+// ═══════════════════════════════════════
+const sections = ['hero','how','features','pricing'];
+window.addEventListener('scroll', () => {
+  if (!document.getElementById('screen-landing').classList.contains('active')) return;
+  let current = 'hero';
+  sections.forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 140 && rect.bottom >= 140) current = s;
+    }
+  });
+  document.querySelectorAll('.tn-link[data-nav]').forEach(l => {
+    l.classList.toggle('active', l.dataset.nav === current);
+  });
+});
+
+// ═══════════════════════════════════════
+// FORM — one question at a time
+// ═══════════════════════════════════════
+const FORM_STEPS = [
+  {
+    label:'Step 1 of 6 · Product',
+    question:'What are we <strong>auditing?</strong>',
+    hint:'Start with the basics. Be specific — the sharper the input, the sharper the output.',
+    fields:[
+      {id:'product_name',label:'Brand / Product Name',placeholder:'e.g. Northbound Alpine Co.',type:'text',full:true},
+      {id:'category',label:'Apparel Segment',type:'select',options:['Technical outdoor / performance','Athleisure / activewear','Premium contemporary','Luxury','Mass / value','Heritage / Americana']},
+      {id:'subcategory',label:'Subcategory / Product Type',placeholder:'e.g. 3L hardshell jacket, knit base layer',type:'text'},
+      {id:'format',label:'Production Model',type:'select',options:['Cut-and-sew (own factory)','Cut-and-sew (contract manufacturer)','Made-to-order','White-label / private label','Hybrid']},
+      {id:'retail_price',label:'Retail Price (per unit, MSRP)',placeholder:'e.g. $850 CAD',type:'text'}
+    ]
+  },
+  {
+    label:'Step 2 of 6 · Positioning',
+    question:'How is the brand <em>positioned?</em>',
+    hint:'Who is this for, what does it stand for, and what makes it genuinely different?',
+    fields:[
+      {id:'target_consumer',label:'Target Consumer',placeholder:'e.g. Design-literate technical purist, urban alpinist',type:'text',full:true},
+      {id:'brand_promise',label:'Brand Promise / Value Proposition',placeholder:'What does this brand fundamentally deliver?',type:'textarea',full:true},
+      {id:'tier_position',label:'Tier Position',type:'select',options:['Entry / accessible','Mid-tier','Premium','Pro / technical flagship','Luxury']},
+      {id:'price_architecture',label:'Price Architecture Strategy',type:'select',options:['Single tier (one price band)','Tier ladder (entry → pro)','MSRP discipline (no markdowns)','Drop pricing (limited release premium)','Mass tiering (broad price laddering)']},
+      {id:'technical_claims',label:'Technical Claims / Material Story',placeholder:'e.g. Gore-Tex Pro 3L, PFC-free DWR, recycled face fabric, bluesign approved',type:'textarea',full:true},
+      {id:'drop_cadence',label:'Drop / Collection Cadence',type:'select',options:['Always-in-stock core','Seasonal (SS/FW)','Quarterly drops','Monthly drops','Limited capsules / collabs','Made-to-order only']},
+      {id:'differentiation',label:'What makes this brand genuinely different?',placeholder:'Be honest about the real point of difference...',type:'textarea',full:true}
+    ]
+  },
+  {
+    label:'Step 3 of 6 · Competitors',
+    question:'Who are you <strong>competing</strong> against?',
+    hint:'Name 3 real competitors. Apparel-specific is sharper than generic — name technical peers, lifestyle peers, or premium peers depending on your lane.',
+    competitorBlocks:true
+  },
+  {
+    label:'Step 4 of 6 · Market',
+    question:'Where will this <em>live?</em>',
+    hint:'Geography, distribution channels, and current retail / wholesale footprint.',
+    fields:[
+      {id:'geography',label:'Primary Geography',type:'select',options:['Canada (National)','Canada (Regional)','USA (National)','USA (Regional)','UK / Europe','Global']},
+      {id:'dist_stage',label:'Distribution Stage',type:'select',options:['No distribution yet','DTC / Online only','1-3 specialty wholesale doors','Regional wholesale (10-50 doors)','National wholesale (50+ doors)']},
+      {id:'channels',label:'Target Retail Channels',placeholder:'e.g. DTC, specialty (REI, Backcountry, MEC), boutique (End., SSENSE), brand flagship...',type:'textarea',full:true},
+      {id:'distribution_mix',label:'DTC vs Wholesale Mix Strategy',type:'select',options:['DTC-only','DTC-first (90%+ DTC)','Balanced (50/50)','Wholesale-led (70%+ wholesale)','Wholesale-only']},
+      {id:'footprint',label:'Current Retail / Wholesale Footprint',placeholder:'e.g. 12 specialty stores in BC, plus DTC',type:'text',full:true}
+    ]
+  },
+  {
+    label:'Step 5 of 6 · Stage',
+    question:'What are the <strong>constraints?</strong>',
+    hint:'Stage, team, funding, and marketing firepower.',
+    fields:[
+      {id:'brand_stage',label:'Brand Stage',type:'select',options:['Concept','Pre-launch','Under 1 year','1-3 years','3-7 years','7+ years / mature']},
+      {id:'team_size',label:'Team Size',type:'select',options:['Solo founder','2-5 people','6-20 people','20-50 people','50+ people']},
+      {id:'funding',label:'Funding Status',type:'select',options:['Bootstrapped','Friends & family','Angel / Pre-seed','Seed','Series A+','Part of a larger group']},
+      {id:'mktg_budget',label:'Marketing Budget (annual)',type:'select',options:['Under $25K','$25K-$100K','$100K-$500K','$500K-$2M','$2M+']},
+      {id:'production_model',label:'Production Volume / Constraints',placeholder:'e.g. 500-unit MOQ at fabric mill, 6-month lead times, two production runs/year',type:'textarea',full:true},
+      {id:'mktg_channels',label:'Existing Marketing Channels',placeholder:'Instagram following, editorial relationships, founder presence, retailer connections...',type:'textarea',full:true}
+    ]
+  },
+  {
+    label:'Step 6 of 6 · Financial',
+    question:'Let\'s talk <em>money</em> and <strong>claims.</strong>',
+    hint:'Unit economics and substantiation context. Estimates are fine.',
+    fields:[
+      {id:'cogs',label:'Estimated COGS (per unit)',placeholder:'e.g. $280 CAD',type:'text'},
+      {id:'gross_margin',label:'Target Gross Margin',type:'select',options:['Under 40%','40-50%','50-60%','60-70%','70%+','Unknown']},
+      {id:'markdown_discipline',label:'Markdown Discipline Strategy',type:'select',options:['Strict full-price (no markdowns)','Limited end-of-season markdowns','Seasonal markdown cadence','Markdown-driven (frequent promotions)','Outlet/wholesale markdown only']},
+      {id:'sustainability',label:'Sustainability Position',placeholder:'Recycled content %, repair program, take-back, transparency reports...',type:'textarea',full:true},
+      {id:'certs',label:'Certifications (current or planned)',placeholder:'bluesign, Fair Trade Certified sewn, B Corp, GOTS, GRS...',type:'text',full:true}
+    ]
+  }
+];
+
+let currentStep = 0;
+
+function initForm() {
+  renderProgress();
+  renderStep();
+}
+
+function renderProgress() {
+  const prog = document.getElementById('form-progress');
+  prog.innerHTML = FORM_STEPS.map((_, i) => `
+    <div class="fp-dot ${i < currentStep ? 'done' : ''} ${i === currentStep ? 'current' : ''}"
+         onclick="jumpToStep(${i})"></div>`).join('');
+}
+
+function jumpToStep(i) {
+  currentStep = i;
+  renderProgress();
+  renderStep();
+}
+
+function renderStep() {
+  const step = FORM_STEPS[currentStep];
+  const bg = document.getElementById('form-bg');
+  bg.className = 'form-bg step-' + currentStep;
+
+  let fieldsHtml = '';
+
+  if (step.competitorBlocks) {
+    fieldsHtml = [1,2,3].map(n => `
+      <div class="comp-block-v2">
+        <div class="comp-block-v2-label">Competitor 0${n}</div>
+        <div class="form-fields two">
+          <div class="ff-group">
+            <label class="ff-label">Brand Name</label>
+            <input class="ff-input" placeholder="e.g. Arc'teryx">
+          </div>
+          <div class="ff-group">
+            <label class="ff-label">Their Positioning</label>
+            <input class="ff-input" placeholder="Technical outdoor, Alpha/Beta/Zeta tier ladder">
+          </div>
+        </div>
+      </div>`).join('');
+  } else {
+    const hasFullWidth = step.fields.some(f => f.full);
+    const twoCol = step.fields.filter(f => !f.full);
+    let html = '';
+    step.fields.forEach(f => {
+      let input = '';
+      if (f.type === 'textarea') {
+        input = `<textarea class="ff-textarea" placeholder="${f.placeholder || ''}"></textarea>`;
+      } else if (f.type === 'select') {
+        input = `<select class="ff-select"><option value="">Select ${f.label}</option>${f.options.map(o => `<option>${o}</option>`).join('')}</select>`;
+      } else {
+        input = `<input class="ff-input" type="${f.type}" placeholder="${f.placeholder || ''}">`;
+      }
+      html += `<div class="ff-group" style="${f.full ? 'grid-column:1/-1;' : ''}"><label class="ff-label">${f.label}</label>${input}</div>`;
+    });
+    fieldsHtml = `<div class="form-fields two">${html}</div>`;
+  }
+
+  const container = document.getElementById('form-steps-container');
+  container.innerHTML = `
+    <div class="form-card rise d0">
+      <div class="form-step-label">${step.label}</div>
+      <h2 class="form-question">${step.question}</h2>
+      <p class="form-hint">${step.hint}</p>
+      ${fieldsHtml}
+      <div class="form-nav-row">
+        <div>
+          ${currentStep > 0 ? `<button class="btn btn-ghost btn-sm" onclick="prevStep()">← Back</button>` : ''}
+        </div>
+        <div class="form-keys">
+          <span><span class="kbd">Tab</span> to move · <span class="kbd">Enter</span> to advance</span>
+          <button class="btn btn-coral" onclick="nextStep()">${currentStep === FORM_STEPS.length - 1 ? 'Run Audit ✦' : 'Continue →'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Form data state — collected as user advances
+const FORM_DATA = {};
+
+function saveCurrentStepData() {
+  // Pull all visible inputs/selects/textareas in the current form card and save by id
+  const card = document.querySelector('#screen-form .form-card');
+  if (!card) return;
+  card.querySelectorAll('input, select, textarea').forEach(el => {
+    if (el.id) FORM_DATA[el.id] = el.value;
+  });
+  // Also save competitor blocks (which don't have stable ids in the demo template)
+  const compBlocks = card.querySelectorAll('.comp-block-v2');
+  compBlocks.forEach((block, idx) => {
+    const n = idx + 1;
+    const inputs = block.querySelectorAll('input, textarea');
+    if (inputs[0]) FORM_DATA['c' + n + '_name'] = inputs[0].value;
+    if (inputs[1]) FORM_DATA['c' + n + '_pos'] = inputs[1].value;
+    if (inputs[2]) FORM_DATA['c' + n + '_threat'] = inputs[2].value;
+  });
+  // Save any "comp_context" overall field if present
+  const ctx = card.querySelector('#comp_context');
+  if (ctx) FORM_DATA['comp_context'] = ctx.value;
+}
+
+let CURRENT_AUDIT = null;  // populated by polling
+
+function nextStep() {
+  saveCurrentStepData();
+  if (currentStep < FORM_STEPS.length - 1) {
+    currentStep++;
+    renderProgress();
+    renderStep();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    runRealAudit();
+  }
+}
+
+async function runRealAudit() {
+  goTo('loading');
+  animateLoadingSteps();
+
+  try {
+    // 1. Start the audit job
+    const startRes = await fetch('/api/audit-start', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(FORM_DATA)
+    });
+
+    const startData = await startRes.json();
+
+    if (!startRes.ok) {
+      goTo('form');
+      const msg = startData.message || startData.error || 'Could not start audit. Try again.';
+      alert(msg);
+      return;
+    }
+
+    const jobId = startData.jobId;
+
+    // 2. Poll for completion every 2 seconds (max 5 minutes)
+    const maxAttempts = 150;
+    let attempts = 0;
+
+    while (attempts < maxAttempts) {
+      await new Promise(r => setTimeout(r, 2000));
+      attempts++;
+
+      const statusRes = await fetch('/api/audit-status?id=' + encodeURIComponent(jobId));
+      const status = await statusRes.json();
+
+      if (status.status === 'complete') {
+        CURRENT_AUDIT = status.audit;
+        renderAuditIntoResults(CURRENT_AUDIT, FORM_DATA);
+        goTo('results');
+        return;
+      }
+
+      if (status.status === 'error') {
+        goTo('form');
+        alert('Audit generation failed: ' + (status.error || 'Unknown error'));
+        return;
+      }
+      // else: still pending or processing — keep polling
+    }
+
+    // Timeout
+    goTo('form');
+    alert('Audit is taking longer than expected. Please try again.');
+
+  } catch (err) {
+    goTo('form');
+    alert('Connection error: ' + err.message);
+  }
+}
+
+function animateLoadingSteps() {
+  // Cycle through the loading steps in the loading screen
+  const steps = document.querySelectorAll('#screen-loading .load-step');
+  if (!steps.length) return;
+  // Reset all
+  steps.forEach(s => {s.classList.remove('done', 'active');});
+  let idx = 0;
+  steps[0].classList.add('active');
+  const interval = setInterval(() => {
+    if (!document.getElementById('screen-loading').classList.contains('active')) {
+      clearInterval(interval);
+      return;
+    }
+    if (idx < steps.length - 1) {
+      steps[idx].classList.remove('active');
+      steps[idx].classList.add('done');
+      idx++;
+      steps[idx].classList.add('active');
+    } else {
+      // Wrap around to keep animating during long audits
+      steps.forEach(s => {s.classList.remove('done', 'active');});
+      idx = 0;
+      steps[0].classList.add('active');
+    }
+  }, 4000);
+}
+
+// Helper: escape HTML for safe insertion
+function escHtml(s) {
+  return (s || '').toString()
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderAuditIntoResults(audit, fd) {
+  // Hero / verdict
+  const v = audit.verdict || {};
+  const c = audit.competitive || {};
+  const comps = c.competitors || [];
+  const score = c.differentiation_score || 0;
+
+  // Hero product name + meta
+  const heroName = document.querySelector('.hero-product-r');
+  if (heroName) {
+    const productName = fd.product_name || 'Brand Audit';
+    heroName.innerHTML = escHtml(productName) + ' <em>—</em> <strong>audit №01</strong>';
+  }
+  const heroMeta = document.querySelector('.hero-meta-r');
+  if (heroMeta) {
+    const cat = fd.category || '';
+    const sub = fd.subcategory || '';
+    const stage = fd.brand_stage || '';
+    const c1 = fd.c1_name || '';
+    const c2 = fd.c2_name || '';
+    const c3 = fd.c3_name || '';
+    heroMeta.textContent = `${stage} ${cat}${sub ? ' — ' + sub : ''}. Analyzed against ${c1}, ${c2}, and ${c3}.`;
+  }
+  // Date eyebrow
+  const tag = document.querySelector('.hero-tag-r');
+  if (tag) {
+    const now = new Date();
+    const month = now.toLocaleString('default', {month: 'long'});
+    tag.textContent = `Strategic Audit · ${month} ${now.getFullYear()}`;
+  }
+
+  // Verdict
+  const sigPill = document.querySelector('.verdict-signal-r');
+  if (sigPill && v.signal) {
+    sigPill.className = 'verdict-signal-r ' + v.signal;
+    const txt = v.signal === 'green' ? 'Proceed' : v.signal === 'red' ? 'Reconsider' : 'Proceed with Sharpening';
+    sigPill.innerHTML = '<span class="dot"></span> ' + txt;
+  }
+  const headEl = document.querySelector('.verdict-headline-r');
+  if (headEl) headEl.textContent = v.headline || '';
+
+  // Competitive overview (replace the two paragraphs)
+  const overview = document.querySelector('.comp-intro-r');
+  if (overview) {
+    overview.innerHTML = '<p>' + escHtml(c.overview || '').replace(/\n\n/g, '</p><p>') + '</p>' +
+      (c.market_dynamics ? '<p><strong>Market dynamics:</strong> ' + escHtml(c.market_dynamics) + '</p>' : '');
+  }
+
+  // Differentiation
+  const numEl = document.querySelector('.diff-score-num-r');
+  if (numEl) numEl.textContent = score;
+  const fillEl = document.querySelector('.diff-bar-fill-r');
+  if (fillEl) fillEl.style.width = score + '%';
+  const titleEl = document.querySelector('.diff-title-r');
+  if (titleEl) {
+    // Use the headline rationale's first sentence as a punchy title fallback
+    const rationale = (c.differentiation_rationale || '').trim();
+    titleEl.innerHTML = rationale.split('.')[0] + (rationale ? '.' : '');
+  }
+  const ratEl = document.querySelector('.diff-rationale-r');
+  if (ratEl) ratEl.textContent = c.differentiation_rationale || '';
+
+  // Competitor cards
+  const compCards = document.querySelectorAll('.comp-card-r');
+  comps.slice(0, 3).forEach((comp, idx) => {
+    const card = compCards[idx];
+    if (!card) return;
+    const nameEl = card.querySelector('.comp-name-r');
+    if (nameEl) nameEl.textContent = comp.name || '';
+    const stamp = card.querySelector('.threat-stamp-r');
+    if (stamp) {
+      stamp.className = 'threat-stamp-r ' + (comp.threat_level || 'medium');
+      stamp.textContent = (comp.threat_level || 'Medium').charAt(0).toUpperCase() + (comp.threat_level || 'medium').slice(1) + ' Threat';
+    }
+    const posEl = card.querySelector('.comp-pos-r');
+    if (posEl) posEl.textContent = comp.positioning || '';
+    const swDivs = card.querySelectorAll('.comp-sw-r > div');
+    if (swDivs[0]) {
+      swDivs[0].innerHTML = '<div class="sw-label-r up">Strengths</div><ul class="sw-list-r">' +
+        (comp.strengths || []).map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>';
+    }
+    if (swDivs[1]) {
+      swDivs[1].innerHTML = '<div class="sw-label-r dn">Weaknesses</div><ul class="sw-list-r">' +
+        (comp.weaknesses || []).map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>';
+    }
+    const gapText = card.querySelector('.gap-text-r');
+    if (gapText) gapText.textContent = comp.opportunity_gap || '';
+  });
+
+  // White space + moat
+  const dualCards = document.querySelectorAll('.dual-card-r');
+  if (dualCards[0]) {
+    const headline = dualCards[0].querySelector('.dual-headline-r');
+    const body = dualCards[0].querySelector('.dual-body-r');
+    if (headline) headline.textContent = 'White Space Opportunity';
+    if (body) body.textContent = c.white_space || '';
+  }
+  if (dualCards[1]) {
+    const headline = dualCards[1].querySelector('.dual-headline-r');
+    const body = dualCards[1].querySelector('.dual-body-r');
+    if (headline) headline.textContent = 'Competitive Moat';
+    if (body) body.textContent = c.competitive_moat || '';
+  }
+
+  // Vulnerabilities + advantages
+  const vaPanels = document.querySelectorAll('.va-panel-r');
+  if (vaPanels[0]) {
+    const list = vaPanels[0].querySelector('.va-list-r');
+    if (list) list.innerHTML = (c.vulnerabilities || []).map(v => '<li>' + escHtml(v) + '</li>').join('');
+  }
+  if (vaPanels[1]) {
+    const list = vaPanels[1].querySelector('.va-list-r');
+    if (list) list.innerHTML = (c.advantages || []).map(a => '<li>' + escHtml(a) + '</li>').join('');
+  }
+
+  // Strategic pillars
+  const pillarKeys = ['distribution', 'marketing', 'financial', 'legal', 'innovation'];
+  const pillarCards = document.querySelectorAll('.pillar-r');
+  pillarKeys.forEach((key, idx) => {
+    const card = pillarCards[idx];
+    const data = audit[key] || {};
+    if (!card) return;
+    const badge = card.querySelector('.pillar-badge-r');
+    if (badge) {
+      badge.className = 'pillar-badge-r ' + (data.priority || 'watch');
+      badge.textContent = (data.priority || 'Watch').charAt(0).toUpperCase() + (data.priority || 'watch').slice(1);
+    }
+    const headlineEl = card.querySelector('.pillar-headline-r');
+    if (headlineEl) headlineEl.textContent = data.headline || '';
+    const insightEl = card.querySelector('.pillar-insight-r');
+    if (insightEl) insightEl.textContent = data.insights || '';
+    const actionsEl = card.querySelector('.pillar-actions-r');
+    if (actionsEl) actionsEl.innerHTML = (data.actions || []).map(a => '<li>' + escHtml(a) + '</li>').join('');
+  });
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderProgress();
+    renderStep();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  // nothing needed on init — landing is active by default
+});
+
+// ───── CHAT HANDLERS ──────────────────────────────────────────────
+const CHAT_HISTORY = [];
+
+function onChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = (input.value || '').trim();
+  if (!msg) return;
+
+  input.value = '';
+  document.getElementById('chat-send').disabled = true;
+
+  appendChatMsg('user', msg);
+  CHAT_HISTORY.push({role: 'user', content: msg});
+
+  // Typing indicator
+  const tid = 'typing-' + Date.now();
+  const body = document.querySelector('#screen-chat .chat-body');
+  const typing = document.createElement('div');
+  typing.id = tid;
+  typing.className = 'chat-msg assistant';
+  typing.innerHTML = '<div class="msg-role">Rackscope</div>' +
+    '<div class="msg-bubble">Thinking…</div>';
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        messages: CHAT_HISTORY,
+        audit: CURRENT_AUDIT,
+        formData: FORM_DATA
+      })
+    });
+    const data = await res.json();
+    document.getElementById(tid)?.remove();
+
+    if (!res.ok || data.error) {
+      appendChatMsg('assistant', 'Something went wrong. Please try again.');
+    } else {
+      const reply = data.reply || '';
+      CHAT_HISTORY.push({role: 'assistant', content: reply});
+      appendChatMsg('assistant', reply);
+    }
+  } catch (err) {
+    document.getElementById(tid)?.remove();
+    appendChatMsg('assistant', 'Connection error. Please try again.');
+  }
+  document.getElementById('chat-send').disabled = false;
+}
+
+function appendChatMsg(role, text) {
+  const body = document.querySelector('#screen-chat .chat-body');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  const roleLabel = role === 'user' ? 'You' : 'Rackscope';
+  div.innerHTML = '<div class="msg-role">' + roleLabel + '</div>' +
+    '<div class="msg-bubble">' + escHtml(text).replace(/\n/g, '<br>') + '</div>';
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+// Wire chat suggestion chips on first load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.chat-sugg').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const input = document.getElementById('chat-input');
+      if (input) {
+        input.value = chip.textContent.trim();
+        sendChat();
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
